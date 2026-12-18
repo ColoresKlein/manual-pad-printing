@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pad printer assembly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear workshop manual, calm and exact.
+   IDEA: the exploded-view assembly sheet that comes with a kit.
+   PICTURE: the CAD renders themselves, orange/blue = parts added in that step.
+   COLOUR and TYPE: white sheet, slate ink, the renders' orange as accent; Barlow Condensed titles, Barlow body.
+   LAYOUT: one band per step, instructions left and renders right, stacking on narrow screens. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15191e);--ink:light-dark(#1c2630,#e4e8ec);--mute:light-dark(#5a6672,#9aa6b2);--line:light-dark(#dde2e7,#2c343d);--alt:light-dark(#f3f5f7,#1b2026);--acc:#e8761c;--acc2:#2f73c9;--note:light-dark(#fff4e8,#2a2118);--warn:light-dark(#fdeeee,#2d1c1c);--red:#c8372d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,34px)}h3{font-size:20px;margin-top:1.2em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.band.alt{background:var(--alt)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p.lead{font-size:19px;color:var(--mute);max-width:34em}
+.hero img{width:100%;border-radius:10px;background:#fff}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14.5px}
+.keys li{display:flex;align-items:center;gap:7px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.15)}
+nav.scroll{display:flex;flex-wrap:wrap;gap:6px;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{color:var(--ink);text-decoration:none;font-size:14.5px;padding:6px 11px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--acc);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.num{display:inline-block;font-family:"Barlow Condensed";font-weight:600;color:#fff;background:var(--acc);border-radius:6px;padding:0 10px;margin-right:10px;font-size:.85em}
+ol,ul{padding-left:1.3em;margin:.4em 0}ol li,ul li{margin:.4em 0;padding-left:.2em}
+ol li::marker{font-weight:600;color:var(--acc)}
+.figs{display:grid;gap:14px}
+figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+.step.zoomed{grid-template-columns:minmax(0,1fr)}.step.zoomed .figs{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+figcaption{font-size:14px;color:#4b5763;padding:8px 12px;border-top:1px solid #e4e8ec;background:#fafbfc}
+.note{background:var(--note);border-left:4px solid var(--acc);padding:10px 14px;margin:14px 0;border-radius:0 8px 8px 0;font-size:15.5px}
+.note.warn{background:var(--warn);border-left-color:var(--red)}
+.note b{font-weight:600}
+.note p{margin:.3em 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:.6em 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.n{text-align:right;white-space:nowrap}
+tr.grp td{background:var(--alt);font-weight:600;font-size:14px;padding-block:5px}
+.band.alt tr.grp td{background:var(--bg)}
+.no{color:var(--mute)}
+.yes{font-weight:600;color:var(--acc)}
+.never{font-weight:600;color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.chk li{list-style:none;position:relative;padding-left:1.6em}.chk{padding-left:0}
+.chk li::before{content:"";position:absolute;left:0;top:.35em;width:13px;height:13px;border:2px solid var(--acc);border-radius:3px}
+code{font-size:.92em;background:var(--alt);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.band.alt code{background:var(--bg)}
+.small{font-size:14px;color:var(--mute)}
+.qa h3{margin-top:1.4em}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:760px){.hero,.step{grid-template-columns:minmax(0,1fr)}.hero img{order:-1}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack tr.grp{padding-block:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack tr.grp td{padding:5px 8px}.stack tr.grp td::before{display:none}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px;font-weight:400}.stack td:empty{display:none}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Watch-dial pad printer: assembly guide</h1>
+      <p class="lead">From the bare base to a machine ready for its first test print. Every bolt, nut, washer and drop of glue is listed in one table, and each step shows the parts that go on in colour, pulled apart along the direction they go in.</p>
+      <ul class="keys" aria-label="Colour key">
+        <li><span class="sw" style="background:#f5851f"></span>Printed part added in this step</li>
+        <li><span class="sw" style="background:#3380d9"></span>Second printed part in this step</li>
+        <li><span class="sw" style="background:#cfd1d4"></span>Already assembled</li>
+        <li><span class="sw" style="background:#616670"></span>Bolts</li>
+        <li><span class="sw" style="background:#ffcc00"></span>Nuts (close-up views)</li>
+        <li><span class="sw" style="background:#d93333"></span>Knobs</li>
+        <li><span class="sw" style="background:#1abf26"></span>Rubber bands</li>
+      </ul>
+      <p class="small">Thin black lines show where an exploded bolt or nut goes in. Views from below are mirrored, as if you turned the part over in your hand. Click any picture to enlarge it.</p>
+    </div>
+    <img src="img/hero.png" alt="The finished pad printer: base with sliding shuttle, C-frame with the pad ram, cliché tray on the left and dial stage under the pad">
+  </div>
+</section>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#prep">Before you start</a><a href="#finder">Bolt finder</a><a href="#s1">1 Bores</a><a href="#s2">2 Base and slide</a><a href="#s3">3 Frame</a><a href="#s4">4 Ram</a><a href="#s5">5 Cliché</a><a href="#s6">6 Dial station</a><a href="#s7">7 Stops</a><a href="#s8">8 Blade holder</a><a href="#size">Print size</a><a href="#fix">Troubleshooting</a><a href="#check">Final checks</a>
+</nav>
+
+<section class="band alt" id="prep">
+  <div class="wrap">
+    <h2>Before you start</h2>
+    <div class="cols">
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li>3 mm hex key: fits every screw</li>
+          <li>8 mm drill bit, turned by hand. An 8.2 or 8.3 mm bit helps if a ram bore is tight.</li>
+          <li>Round needle file, or sandpaper wrapped round a 6 mm rod: for easing the ram bores sideways</li>
+          <li>Calipers</li>
+          <li>Small wrench or pliers, for the jam nuts</li>
+          <li>Slow-cure 2-part epoxy</li>
+          <li>Light machine oil or silicone grease</li>
+          <li>Hobby knife, for cleaning nut pockets</li>
+        </ul>
+        <h3>Do this first: glue the 5 knobs</h3>
+        <p>They need time to cure, so glue them before step 1. All five use an <b>M4 × 25</b>.</p>
+        <table class="stack">
+          <thead><tr><th>Knob</th><th>Qty</th><th>Goes on</th></tr></thead>
+          <tbody>
+            <tr><td>Big (<code>knob_M4</code>)</td><td class="n">4</td><td>Depth stop on the yoke (1), fence adjusters (3: two at the front, one on the right)</td></tr>
+            <tr><td>Small (<code>knob_M4_small</code>)</td><td class="n">1</td><td>Puck lock, in the cut corner of the stage</td></tr>
+          </tbody>
+        </table>
+        <p>Put a little epoxy in the round pocket, push the bolt through from that side until the cap head sits all the way down, and check that it is straight. Keep glue off the thread. The head must be fully seated, otherwise the bolt loses reach (this matters on the puck lock).</p>
+        <div class="note"><b>Self-tapping holes.</b> The holes for the rod set screws and the rubber-band pegs are 3.4 mm, so the M4 bolt cuts its own thread. Drive it in once, straight, and stop when it is snug.</div>
+      </div>
+      <div>
+        <h3>Hardware</h3>
+        <table class="stack">
+          <thead><tr><th>Item</th><th>Qty</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td>Ø8 rod, 200 mm</td><td class="n">2</td><td>Shuttle slide</td></tr>
+            <tr><td>Ø8 rod, 150 mm</td><td class="n">2</td><td>Ram</td></tr>
+            <tr><td>M4 × 12</td><td class="n">8</td><td>4 rod set screws, 2 band pegs (stage, fence), 2 blade holder</td></tr>
+            <tr><td>M4 × 16</td><td class="n">8</td><td>2 frame band pegs, 2 yoke clamps, 2 tray, 2 claws</td></tr>
+            <tr><td>M4 × 20</td><td class="n">13</td><td>4 frame, 2 shuttle stops, 1 pad stud, 2 pad-holder clamps, 4 fence</td></tr>
+            <tr><td>M4 × 25</td><td class="n">7</td><td>5 knob bolts (depth stop, 3 adjusters, puck lock), 2 stage clamps</td></tr>
+            <tr><td>M4 nut</td><td class="n">32</td><td>29 in pockets and slots, 3 jam nuts. Buy 35 for spares.</td></tr>
+            <tr><td>M4 metal washer (DIN 125)</td><td class="n">8</td><td>4 frame bolts and 4 fence bolts only</td></tr>
+            <tr><td>Printed <code>clamp_washer</code></td><td class="n">2</td><td>The 2 stage clamp bolts</td></tr>
+            <tr><td>Rubber bands, about 30 mm</td><td class="n">3–4</td><td>2 for the ram return, 1 doubled for the stage</td></tr>
+          </tbody>
+        </table>
+        <h3>Glue: only 13 nuts and the 5 knobs</h3>
+        <table class="stack">
+          <thead><tr><th>What</th><th>Glue?</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Bolt heads in the 5 knobs</td><td class="yes">Yes</td><td>The knob must turn the bolt</td></tr>
+            <tr><td>4 nuts under the base</td><td class="yes">Yes</td><td>They hang upside down and would fall out</td></tr>
+            <tr><td>8 nuts under the shuttle</td><td class="yes">Yes</td><td>Same: covered once the rods are in</td></tr>
+            <tr><td>1 nut at the bottom of the <code>pad_plate</code> pocket</td><td class="yes">Yes</td><td>The plate is screwed on and off the stud</td></tr>
+            <tr><td>All the other nuts in slots and pockets (16)</td><td class="no">No</td><td>The parts trap them, and the bolt pulls them tight</td></tr>
+            <tr><td>The 3 jam nuts (2 shuttle stops, depth stop)</td><td class="never">Never</td><td>They lock by tightening and must come loose to adjust</td></tr>
+          </tbody>
+        </table>
+        <div class="note"><b>How to glue a nut without gluing the thread.</b> Screw the nut onto a bolt from the other side of the hole and tighten it gently, so it sits flat at the bottom of its pocket and lines up with the hole. Put a small drop of epoxy between the nut's outer flats and the plastic. Grease on the bolt keeps stray glue off it. Turn the bolt a little before the glue sets, then take it out when the glue is hard. Avoid thin super glue here: it creeps into the thread.</div>
+        <div class="note"><b>Nuts in slots.</b> Slide them in with two flat sides against the slot walls and a corner pointing into the slot. Push to the end, then look through the bolt hole: the thread should be centred. Start every bolt by hand.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="finder">
+  <div class="wrap">
+    <h2>Bolt finder</h2>
+    <p>Every fastener on the machine, where it goes and what goes with it. If a step is unclear, look here first.</p>
+    <table class="stack">
+      <thead><tr><th>Where</th><th>Bolt</th><th>Nut</th><th>Washer</th><th>Glue</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="5">Base and frame</td></tr>
+        <tr><td>Frame to base</td><td>4 × M4 × 20, from the top</td><td>Glued in the pockets under the base</td><td class="yes">Metal</td><td>Nuts glued</td></tr>
+        <tr><td>Shuttle stops (end walls)</td><td>2 × M4 × 20, from outside</td><td>Captive nut in the pocket on the inner wall face, plus a jam nut outside the wall</td><td class="no">None</td><td class="never">Never the jam nut</td></tr>
+        <tr><td>Slide rod set screws</td><td>4 × M4 × 12, front and back faces of the walls</td><td class="no">None, self-tapping</td><td class="no">None</td><td class="no">No</td></tr>
+        <tr><td>Upper band pegs, frame head</td><td>2 × M4 × 16, about 4 mm left showing</td><td class="no">None, self-tapping</td><td class="no">None</td><td class="no">No</td></tr>
+        <tr class="grp"><td colspan="5">Ram</td></tr>
+        <tr><td>Pad stud, pad holder centre</td><td>1 × M4 × 20, down from the top, head in the round recess</td><td>Hex pocket underneath the holder</td><td class="no">None</td><td class="no">No</td></tr>
+        <tr><td>Pad holder rod clamps</td><td>2 × M4 × 20, into the ends, heads about 5 mm proud (lower band pegs)</td><td>Slots on top of the holder</td><td class="no">None</td><td class="no">No</td></tr>
+        <tr><td>Yoke rod clamps</td><td>2 × M4 × 16, into the ends</td><td>Slots on the bottom of the yoke</td><td class="no">None</td><td class="no">No</td></tr>
+        <tr><td>Depth stop</td><td>1 × M4 × 25 with big knob, up into the post</td><td>Nut in the slot at the back of the post, plus a jam nut under the post</td><td class="no">None</td><td>Knob glued. <span class="never">Never the jam nut</span></td></tr>
+        <tr><td>Pad plate</td><td>Screws onto the pad stud</td><td>At the very bottom of its pocket</td><td class="no">None</td><td>Nut glued</td></tr>
+        <tr class="grp"><td colspan="5">Shuttle: cliché station</td></tr>
+        <tr><td>Tray to shuttle</td><td>2 × M4 × 16, through the pocket floor</td><td>Glued under the shuttle</td><td class="no">None</td><td>Nuts glued</td></tr>
+        <tr><td>Cliché claws</td><td>2 × M4 × 16, head in the claw's counterbore</td><td>Loose in the pockets under the tray</td><td class="no">None</td><td class="no">No</td></tr>
+        <tr class="grp"><td colspan="5">Shuttle: dial station</td></tr>
+        <tr><td>Fence to shuttle</td><td>4 × M4 × 20, heads in the counterbores</td><td>Glued under the shuttle</td><td class="yes">Metal</td><td>Nuts glued</td></tr>
+        <tr><td>Fence adjusters</td><td>3 × M4 × 25 with big knobs: 2 from the front, 1 from the right</td><td>Slots on top of the fence</td><td class="no">None</td><td>Knobs glued</td></tr>
+        <tr><td>Stage clamps</td><td>2 × M4 × 25, through the two large holes</td><td>Glued under the shuttle</td><td class="yes">Printed <code>clamp_washer</code></td><td>Nuts glued</td></tr>
+        <tr><td>Puck lock</td><td>1 × M4 × 25 with small knob, at 45° in the cut corner</td><td>Slot in the stage corner</td><td class="no">None</td><td>Knob glued</td></tr>
+        <tr><td>Stage band pegs</td><td>2 × M4 × 12: stage front-right corner, fence corner</td><td class="no">None, self-tapping</td><td class="no">None</td><td class="no">No</td></tr>
+        <tr class="grp"><td colspan="5">Blade holder</td></tr>
+        <tr><td>Cover to body</td><td>2 × M4 × 12, from the cover side</td><td>Hex pockets under the body</td><td class="no">None</td><td class="no">No</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Washers in one line.</b> Metal washers go only under the 8 bolt heads that clamp plastic hard (frame and fence), so the heads don't sink into the PLA. The stage clamps get the printed washers because a metal one would drop into the large adjustment hole. Knob bolts never need a washer: their head is inside the knob and only the tip does the work.</div>
+  </div>
+</section>
+
+<section class="band alt" id="s1">
+  <div class="wrap step">
+    <div>
+      <h2><span class="num">1</span>Prepare the bores</h2>
+      <ol>
+        <li><b>Shuttle rails</b> (blue): run the 8 mm drill bit through both rail bores by hand. Stop as soon as the rod slides freely with no visible wobble. This fit sets your print registration, so take off as little as possible.</li>
+        <li>The front rail bore is slightly oval on purpose: it forgives small errors in rod spacing. Leave it.</li>
+        <li><b>Frame head</b> (orange): ream the two vertical bores the same way. They are final-fitted in step 4 against the actual rod spacing of the ram, so don't over-do it here.</li>
+        <li>Test that an M4 nut drops into every hex pocket and slides into every slot, on every part. Clean tight ones with a knife.</li>
+      </ol>
+      <div class="note"><b>The frame was printed on its side</b>, so its vertical bores were printed horizontally and are often slightly oval with a sagging top. An 8 mm bit follows the existing hole; if a rod is still stiff, use an 8.2–8.3 mm bit or sandpaper round an old rod.</div>
+    </div>
+    <div class="figs">
+      <figure><img src="img/s1_bores.png" alt="Frame in orange and shuttle in blue, the two parts with rod bores"><figcaption>The two parts with sliding bores: frame head (orange) and shuttle rails (blue).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s2">
+  <div class="wrap step">
+    <div>
+      <h2><span class="num">2</span>Base and slide</h2>
+      <ol>
+        <li>Glue 4 nuts into the hex pockets under the base, at the rear. They take the frame bolts in step 3.</li>
+        <li><b>Shuttle stops:</b> push a nut into the hex pocket on the inner face of each end wall (no glue). Spin a jam nut onto an M4 × 20, then screw the bolt in from outside, through the wall and into that nut. Leave both backed out for now; they are set in step 7.</li>
+        <li>Glue nuts into the 8 hex pockets under the shuttle plate. Let them cure.</li>
+        <li>Lower the shuttle between the end walls (tray side left, fence side front and right). Push each 200 mm rod through one wall, the shuttle rail and the other wall, leaving 5 mm out at each end. A drop of oil helps.</li>
+        <li>Lock each rod with an M4 × 12 set screw in the self-tapping holes on the front and back faces of the walls (4 in total).</li>
+        <li>Slide the shuttle end to end. If it binds, loosen the set screws, slide it fully both ways, and retighten.</li>
+      </ol>
+      <div class="note"><b>Rods not here yet?</b> You can build the whole shuttle first: glue its 8 nuts, then do steps 5 and 6 on the bench. The rods go in sideways underneath the plate and nothing on top is in the way. Ream the rail bores (step 1) before mounting parts, while the shuttle is bare. The frame (step 3) can also go on first.</div>
+      <div class="note"><b>Why the stop has two nuts.</b> The captive nut gives the bolt a metal thread, which PLA alone would not keep through constant adjusting and knocks. The jam nut, tightened against the outside of the wall, squeezes the wall between the two nuts and locks the bolt, so the shuttle hitting it every cycle can't turn it. To adjust: loosen the jam nut, turn the bolt, hold the bolt still and retighten the jam nut.</div>
+    </div>
+    <div class="figs">
+      <figure><img src="img/s2_base_slide.png" alt="Base with the shuttle between the end walls, two rods sliding in from the right, stop bolts and set screws pulled out"><figcaption>Rods slide in from one end through both walls and the shuttle rails. Stop bolts go in along the rods; set screws from the front and back faces.</figcaption></figure>
+      <figure><img src="img/n_base_bottom.png" alt="Base seen from below with four nuts pulled out of their hex pockets"><figcaption>Base, seen from below: the 4 frame nuts (yellow) glue into the hex pockets at the rear.</figcaption></figure>
+      <figure><img src="img/n_stop.png" alt="Left end wall: stop bolt and jam nut outside, captive nut on the inner face"><figcaption>Shuttle stop: bolt from outside, jam nut between the bolt head and the wall, captive nut in the pocket on the inner face. Same on the right wall.</figcaption></figure>
+      <figure><img src="img/n_shuttle_bottom.png" alt="Shuttle seen from below with eight nuts pulled out of their hex pockets"><figcaption>Shuttle, seen from below (left and right swapped): 8 glued nuts. The two side by side on the right are for the tray screws, the two widely spaced on the left for the stage clamp bolts, the four nearest the edges for the fence bolts.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="s3">
+  <div class="wrap step">
+    <div>
+      <h2><span class="num">3</span>Frame</h2>
+      <ol>
+        <li>Stand the frame on the rear of the base and bolt it down with 4 M4 × 20, <b>each with a metal washer</b> under the head, into the nuts glued under the base.</li>
+        <li>Drive an M4 × 16 into the self-tapping hole on each side of the head, leaving about 4 mm of shank showing. These are the upper rubber-band pegs.</li>
+      </ol>
+    </div>
+    <div class="figs">
+      <figure><img src="img/s3_frame.png" alt="Frame lifted above the base with four bolts coming down through its foot, and two peg bolts at the sides of the head"><figcaption>Four bolts with washers through the foot; two pegs in the sides of the head.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s4">
+  <div class="wrap step">
+    <div>
+      <h2><span class="num">4</span>Ram</h2>
+      <h3>Pad holder (orange, under the head)</h3>
+      <ol>
+        <li><b>Stud first:</b> push a nut into the hex pocket underneath. Drive an M4 × 20 down through the centre hole from the top, head in the round recess, and tighten it into that nut. It becomes a fixed stud pointing down for the pad plate.</li>
+        <li>Drop a nut into each of the two slots on top. Start the two side M4 × 20 bolts a couple of turns into the ends.</li>
+        <li>Push the two 150 mm rods into the holder until they bottom out, and tighten the side bolts. Stop when the rod is held: the heads stay about 5 mm proud, because the rubber bands hook onto them.</li>
+      </ol>
+      <h3>Fit the ram to the frame (no yoke yet)</h3>
+      <ol start="4">
+        <li>Push the rods up through the frame head from below and slide the holder up and down. It must move easily over the whole stroke with no visible wobble.</li>
+        <li>If it is stiff, see <a href="#fix">Ram is stiff</a> below and fix it <b>now</b>, before the yoke goes on. The usual cause: the side bolts push both rods inward, so they sit slightly closer than the head bores.</li>
+      </ol>
+      <h3>Yoke (blue, on top) and depth stop</h3>
+      <ol start="6">
+        <li>Drop nuts into the two slots on the bottom of the yoke, and slide one into the slot at the back of the depth-stop post, all the way in until it sits over the hole.</li>
+        <li>Fit the yoke on the rod tops, post at the rear. Before tightening its 2 side M4 × 16 bolts, slide the ram up and down a few times so the rods settle, then tighten.</li>
+        <li><b>Depth stop:</b> spin a jam nut onto the big-knob M4 × 25, up near the knob. Screw the bolt <b>up</b> into the bottom of the post, through the post nut. When you press the ram, the knob lands on top of the frame head: that sets how far the pad goes down (about 13.5 to 24 mm of travel). Screw it out for less travel, then tighten the jam nut up against the post.</li>
+        <li>Loop a rubber band on each side from the head peg down to the holder side bolt. The ram must spring back up on its own; double the bands if it is lazy.</li>
+      </ol>
+      <h3>Pad</h3>
+      <ol start="10">
+        <li>Push an M4 nut to the very bottom of the pocket in <code>pad_plate</code> and glue it there (the stud only reaches that deep). Glue the pad over that face, then spin the plate onto the stud until snug.</li>
+      </ol>
+      <div class="note"><b>Pad glue.</b> A pad with a hard base: epoxy or super glue. Bare silicone: silicone adhesive (RTV); ordinary super glue does not hold on silicone.</div>
+      <div class="note warn"><b>Yoke printed before 14 December 2026?</b> Its post slot is about 2 mm too shallow, so the nut can't line up with the bolt hole. Don't force the bolt. Either reprint <code>yoke.stl</code>, file the slot 2.5 mm deeper (keep it 7.3 mm wide), or leave the slot empty and glue the nut to the underside of the post with the jam nut below it. The glued-nut fix reduces the maximum travel to about 20.5 mm.</div>
+    </div>
+    <div class="figs">
+      <figure><img src="img/s4_ram_exploded.png" alt="Ram exploded: pad holder with rods below the head, yoke and depth-stop knob above, pad and pad plate in front"><figcaption>Holder and rods go up from below; yoke goes on top; depth-stop knob screws up into the yoke post. Pad and plate are drawn in front for clarity.</figcaption></figure>
+      <figure><img src="img/n_holder.png" alt="Pad holder with two nuts above its top slots, the stud bolt above and its nut below"><figcaption>Pad holder: 2 nuts drop into the top slots for the M4 × 20 rod clamps; the M4 × 20 stud goes down through the centre into the nut in the bottom pocket.</figcaption></figure>
+      <figure><img src="img/n_yoke.png" alt="Yoke from below with two slot nuts, the post nut sliding in from the back, and the depth-stop knob with jam nut below"><figcaption>Yoke, seen from below: 2 nuts in the bottom slots for the M4 × 16 rod clamps. 1 nut slides into the post from the back. The depth-stop M4 × 25 with its big knob and jam nut screws up from below.</figcaption></figure>
+      <figure><img src="img/s4_ram_bands.png" alt="Assembled ram with a green rubber band on the side from the head peg to the holder bolt"><figcaption>Rubber band from the head peg down to the holder side bolt, one on each side.</figcaption></figure>
+      <figure><img src="img/n_padplate.png" alt="Pad plate seen from below with the nut going to the bottom of its hex pocket"><figcaption>Pad plate, seen from below: push the nut all the way into the pocket and glue it. The pad is then glued over this face.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="s5">
+  <div class="wrap step">
+    <div>
+      <h2><span class="num">5</span>Cliché station</h2>
+      <ol>
+        <li>Put nuts into the two deep hex pockets under the tray (no glue). They end up trapped between tray and shuttle.</li>
+        <li>Screw the tray (orange) to the left side of the shuttle with 2 M4 × 16 through the pocket floor, into the nuts glued under the shuttle.</li>
+        <li>Lay the cliché in the pocket and push it into the same reference corner every time.</li>
+        <li>Fit the two claws (blue) on the front and back edges with M4 × 16, <b>no washer</b>: the head sits in the claw's counterbore. The nut lies loose under the tray; press the claw down and the screw picks it up.</li>
+      </ol>
+      <div class="note">The claws leave a 44 mm lane between them for the 40 mm blade holder. Before using ink, seal the well and tray ends with aluminium tape or a thin epoxy coat; keep both out of the pocket corner reliefs and screw holes.</div>
+    </div>
+    <div class="figs">
+      <figure><img src="img/s5_cliche.png" alt="Cliché tray above the shuttle, two screws into the pocket floor, cliché plate above, two claws with screws on top"><figcaption>Bottom to top: tray and its two screws, cliché plate, claws and claw screws.</figcaption></figure>
+      <figure><img src="img/n_tray_bottom.png" alt="Cliché tray seen from below with the two claw nuts pulled out of their pockets"><figcaption>Tray, seen from below: the 2 claw nuts sit loose in deep pockets and are trapped once the tray is screwed down. The two tray screws pass through the middle.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s6">
+  <div class="wrap step">
+    <div>
+      <h2><span class="num">6</span>Dial station</h2>
+      <ol>
+        <li>Drop nuts into the three slots on top of the fence (orange). Bolt the fence to the shuttle with 4 M4 × 20, <b>each with a metal washer</b>; the heads sit in the counterbores.</li>
+        <li>Thread the three big-knob bolts through the fence: two from the front (Y) and one from the right (X).</li>
+        <li><b>Puck lock:</b> drop a nut into the slot in the cut corner of the stage (blue), and screw the small-knob M4 × 25 through it from outside. No washer.</li>
+        <li>Place the stage on the shuttle. Fit the two M4 × 25 clamp bolts through the large holes, each with a <b>printed</b> clamp washer, and leave them just loose.</li>
+        <li>Drive M4 × 12 pegs into the self-tapping holes at the stage's front-right corner and the fence corner. Wrap a rubber band between them, doubled so it is under tension.</li>
+        <li>Drop the puck into the stage and tighten the puck lock with your fingers only.</li>
+      </ol>
+      <div class="note"><b>Why the band.</b> It pulls the stage against the three screw tips and keeps every nut pressed on the same side of its slot, so there is no play. Test: push the stage against the band and let go; it must snap back to exactly the same place.</div>
+      <div class="note"><b>The puck lock barely pokes through: that's right.</b> The stage corner is about 19 mm thick, so most of the bolt is used getting through it. Only the tip has to touch the side of the puck. With the puck locked you should still see a gap of about 2 mm between the knob and the stage. If the knob reaches the stage and the puck still turns, the bolt head is not fully down in the knob; re-glue it or use an M4 × 30.</div>
+      <div class="note"><b>The fence stands 2 mm higher than the stage.</b> That's by design: stage 12 mm, fence 14 mm above the shuttle. What matters is that both sit flat with no rocking.</div>
+    </div>
+    <div class="figs">
+      <figure><img src="img/s6a_fence.png" alt="Fence lifted above the shuttle with four bolts, three knob screws coming in from the front and right"><figcaption>Fence and its four bolts; the two Y knobs at the front and the X knob on the right.</figcaption></figure>
+      <figure><img src="img/s6b_stage.png" alt="Stage lifted above the shuttle with lock knob, printed washers and clamp bolts above it, and the puck on top"><figcaption>Stage with its small lock knob, then the printed washers and clamp bolts, then the puck.</figcaption></figure>
+      <figure><img src="img/n_fence.png" alt="Fence from above with three nuts above the adjuster slots, knob screws, fence bolts and peg"><figcaption>Fence, from above: 3 nuts drop into the slots on top, one per adjuster screw. The 4 fence bolts and the band peg go straight down.</figcaption></figure>
+      <figure><img src="img/n_stage.png" alt="Stage from above with the lock nut above its corner slot, the small lock knob, the printed washers and clamp bolts"><figcaption>Stage, from above: the lock nut drops into the slot in the cut corner; the small knob screws through it at 45°. Printed washers and clamp bolts go over the two large holes.</figcaption></figure>
+      <figure><img src="img/s6c_stage_band.png" alt="Top view of the finished dial station with the green rubber band between the stage corner peg and the fence peg"><figcaption>Top view, finished: the band runs from the stage corner peg to the fence peg.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="s7">
+  <div class="wrap step">
+    <div>
+      <h2><span class="num">7</span>Set the shuttle stops</h2>
+      <ol>
+        <li>Slide the shuttle right until the cliché is centred under the pad. Loosen the jam nut on the <b>right</b> wall stop and turn the bolt until its tip touches the shuttle rail. Hold the bolt still and tighten the jam nut against the wall.</li>
+        <li>Slide left until the puck is centred under the pad. Set the stop in the <b>left</b> wall the same way.</li>
+        <li>Each turn moves the stop 0.7 mm. In the centred position the tip sticks out about 4 mm past the inner wall face; the M4 × 20 reaches up to about 6.8 mm.</li>
+      </ol>
+      <div class="note">Centring by eye is enough here. Fine alignment of the dial is done later with the X and Y knobs and a test print on tape or the proof ring.</div>
+    </div>
+    <div class="figs">
+      <figure><img src="img/s7_right_stop.png" alt="Front view with the shuttle to the right and the cliché under the pad"><figcaption>Shuttle right: cliché under the pad. Set the right-wall stop here.</figcaption></figure>
+      <figure><img src="img/s7_left_stop.png" alt="Front view with the shuttle to the left and the dial puck under the pad"><figcaption>Shuttle left: puck under the pad. Set the left-wall stop here.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s8">
+  <div class="wrap step">
+    <div>
+      <h2><span class="num">8</span>Blade holder</h2>
+      <ol>
+        <li>Press two M4 nuts into the hex pockets on the bottom of the body (orange). No glue.</li>
+        <li>Lay the razor blade on the body, edge out, with its folded spine in the groove. Push it back until the spine touches the groove's back wall: that is the stop, and leaves about 5.5 mm of edge showing.</li>
+        <li>Put the cover (blue) on and tighten two M4 × 12 through it into the nuts. Snug, not cranked.</li>
+      </ol>
+      <div class="note warn"><b>Spine too wide for the groove?</b> The current files have a 7 mm groove; the first version had 6 mm. Measure the spine front to back: up to about 6.8 mm fits. On a holder you already printed, file about 1 mm off the groove wall <b>nearest the blade edge</b> in both body and cover, and leave the back wall alone, since it sets the stop.</div>
+      <div class="note"><b>Using it.</b> Hold it by hand at about 60° to the plate, leaning the way you pull, and draw it right to left across the cliché in one steady stroke. Change the blade when it leaves streaks or haze.</div>
+    </div>
+    <div class="figs">
+      <figure><img src="img/s8_blade_exploded.png" alt="Blade holder exploded: nuts under the body, razor blade with spine, cover and two bolts on top"><figcaption>Nuts under the body, blade with its spine in the groove, cover, two bolts.</figcaption></figure>
+      <figure><img src="img/s8_blade_done.png" alt="Assembled blade holder with the blade edge sticking out of the front"><figcaption>Assembled: only the straight edge sticks out.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="size">
+  <div class="wrap">
+    <h2>How big can the print be?</h2>
+    <div class="cols">
+      <div>
+        <p>With the 40 × 40 mm A21 pad, a clean print can be about <b>two-thirds of the pad diameter: 25 to 28 mm across</b>.</p>
+        <p>The pad touches first with its tip, and the contact patch grows as you press further. Its outer few millimetres roll sideways and stretch or double lines, so only the inner 75–80% prints sharply.</p>
+        <p>The pad first touches the dial after about 13 mm of travel, so the depth stop decides how far it can press beyond that:</p>
+        <table class="stack">
+          <thead><tr><th>Yoke</th><th>Max travel</th><th>Press past first touch</th><th>Clean print about</th></tr></thead>
+          <tbody>
+            <tr><td>Current yoke</td><td>24 mm</td><td>11 mm</td><td>28 mm</td></tr>
+            <tr><td>Old yoke, nut glued under the post</td><td>20.5 mm</td><td>7.5 mm</td><td>24–25 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Find your real limit: the ring test</h3>
+        <ol>
+          <li>Engrave a test cliché with thin concentric rings every 2 mm, from 10 to 36 mm, and a cross through the centre.</li>
+          <li>Print it on paper or film on the puck.</li>
+          <li>The largest ring that comes out complete and round, without breaks, stretching or doubled lines, is your usable size.</li>
+          <li>Repeat at two or three depth-stop settings to see what pressing harder gains.</li>
+        </ol>
+        <p class="small">For a 28.5 mm dial: a centre logo or text is easy. A full ring of markers out to about 26 mm is near the limit and needs full travel and a well-centred design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band qa" id="fix">
+  <div class="wrap">
+    <h2>Troubleshooting</h2>
+    <div class="cols">
+      <div>
+        <h3>Ram is stiff, or the bands can't pull it back up</h3>
+        <p>The two rods are clamped at both ends and slide through 55 mm-long bores with little clearance. If the rod spacing in the holder and the head bores differ by even 0.1–0.2 mm, they jam.</p>
+        <ol>
+          <li>Take off the bands and the yoke. Try the holder and rods alone, then each rod alone in its bore.</li>
+          <li><b>One rod tight on its own:</b> ream that bore with an 8.2–8.3 mm bit, or sandpaper round an old rod.</li>
+          <li><b>Each rod free alone, stiff together:</b> the spacing doesn't match. The side bolts push both rods inward, so they sit closer together than the bores. Ease each head bore <b>towards the other bore</b>:
+            <ul>
+              <li>Colour that side of the bore with a marker so you see where you've cut.</li>
+              <li>Use a round needle file, or sandpaper round a 6 mm rod, pressed sideways only, through the full 55 mm length. Filing only the ends makes funnels and the middle still binds.</li>
+              <li>Take about half from each bore. Never file towards the front or back: that's what stops the wobble.</li>
+              <li>Test often with the holder and rods only. Usually 0.1–0.3 mm per bore is enough.</li>
+            </ul>
+          </li>
+          <li>Don't use the drill to make a bore oval: it follows the existing hole and just bell-mouths it.</li>
+          <li>Blow out the dust, oil the rods, refit the yoke (rods settled before tightening), then the bands.</li>
+        </ol>
+        <p>If filing doesn't cure it, a new frame head with LM8UU linear bearings would, at the cost of reprinting the frame.</p>
+      </div>
+      <div>
+        <h3>The depth-stop bolt won't go into the post nut</h3>
+        <p>On a yoke printed before 14 December 2026 the slot is too shallow for the nut to centre over the hole. See the red note in step 4.</p>
+        <h3>The shuttle is stiff</h3>
+        <p>Loosen the 4 rod set screws, slide the shuttle fully both ways so the rods settle, and retighten. If one rail bore is tight, ream it with the 8 mm bit by hand. You can do this with everything mounted.</p>
+        <h3>The puck lock doesn't hold</h3>
+        <p>The knob should stop about 2 mm short of the stage. If it touches first, the bolt is too short in practice: re-seat the bolt head deeper in the knob, or fit an M4 × 30.</p>
+        <h3>The stage rocks</h3>
+        <p>Check for a blob or raised edge under it, or a glued nut standing proud of the shuttle top.</p>
+        <h3>The blade spine doesn't fit</h3>
+        <p>See the red note in step 8.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="check">
+  <div class="wrap">
+    <h2>Final checks</h2>
+    <div class="cols">
+      <ul class="chk">
+        <li>Shuttle slides end to end with no binding and stops firmly at both stops; both jam nuts tight.</li>
+        <li>Ram slides down under light finger pressure, springs back up on its own, and the pad does not wobble sideways.</li>
+        <li>Depth stop jam nut locked against the post; the pad flattens just enough to cover the print area.</li>
+        <li>Stage snaps back to the same place when pushed; clamp bolts still just loose.</li>
+        <li>Puck locked by finger pressure, with a gap left between knob and stage.</li>
+        <li>Cliché sits flat in its corner and both claws hold it without rocking.</li>
+      </ul>
+      <ul class="chk">
+        <li>Ink well and tray ends sealed with aluminium tape or epoxy.</li>
+        <li>First prints go on tape or the proof ring, not on a dial. Adjust with the knobs (0.7 mm per turn), then tighten the clamp bolts.</li>
+        <li>Clean the pad only by dabbing on packing tape, never with solvent.</li>
+        <li>Take the ram bands off if the machine will sit unused for weeks: PLA creeps under constant load.</li>
+      </ul>
+    </div>
+    <footer><p>Pictures rendered from the project's CAD model (<code>build_pad_printer.py</code>). Revised 17 December 2026: corrected yoke post slot (2.5 mm deeper) and blade holder groove (7 mm).</p></footer>
+  </div>
+</section>
+
+<script>
+{
+  for (const img of document.querySelectorAll('figure img')) {
+    img.addEventListener('click', () => {
+      const st = img.closest('.step');
+      if (!st) return;
+      const on = st.classList.toggle('zoomed');
+      for (const i of st.querySelectorAll('figure img')) i.style.cursor = on ? 'zoom-out' : 'zoom-in';
+      if (on) img.closest('figure').scrollIntoView({block: 'nearest'});
+    });
+  }
+}
+</script>
+</body>
+</html>
